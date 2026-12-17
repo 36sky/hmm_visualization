@@ -43,41 +43,47 @@ export function ParamEditor({ model, onApply }: Props) {
         Applying new parameters simulates a fresh patient from the same seed.
       </p>
       <div className="param-grid">
-        <div>
+        <div className="param-pi">
           <h4>Initial distribution π</h4>
-          <table className="tbl">
-            <thead><tr>{STATE_NAMES.map((s) => <th key={s}>{s}</th>)}<th>Sum</th></tr></thead>
-            <tbody><tr>
-              {draft.pi.map((v, j) => <td key={j}>{cell(v, (x) => setPi(j, x), `π ${STATE_NAMES[j]}`)}</td>)}
-              <td className={sumOf(parsed.pi).ok ? 'ok' : 'bad'}>{sumOf(parsed.pi).text}</td>
-            </tr></tbody>
-          </table>
+          <div className="param-table-scroll">
+            <table className="tbl param-table">
+              <thead><tr>{STATE_NAMES.map((s) => <th key={s}>{s}</th>)}<th>Sum</th></tr></thead>
+              <tbody><tr>
+                {draft.pi.map((v, j) => <td key={j}>{cell(v, (x) => setPi(j, x), `π ${STATE_NAMES[j]}`)}</td>)}
+                <td className={sumOf(parsed.pi).ok ? 'ok' : 'bad'}>{sumOf(parsed.pi).text}</td>
+              </tr></tbody>
+            </table>
+          </div>
         </div>
-        <div>
+        <div className="param-a">
           <h4>Transition matrix A (row = from)</h4>
-          <table className="tbl">
-            <thead><tr><th></th>{STATE_NAMES.map((s) => <th key={s}>→ {s}</th>)}<th>Sum</th></tr></thead>
-            <tbody>{draft.A.map((row, i) => (
-              <tr key={i}>
-                <th>{STATE_NAMES[i]}</th>
-                {row.map((v, j) => <td key={j}>{cell(v, (x) => setCell('A', i, j, x), `A ${STATE_NAMES[i]} to ${STATE_NAMES[j]}`)}</td>)}
-                <td className={sumOf(parsed.A[i]).ok ? 'ok' : 'bad'}>{sumOf(parsed.A[i]).text}</td>
-              </tr>
-            ))}</tbody>
-          </table>
+          <div className="param-table-scroll">
+            <table className="tbl param-table">
+              <thead><tr><th></th>{STATE_NAMES.map((s) => <th key={s}>→ {s}</th>)}<th>Sum</th></tr></thead>
+              <tbody>{draft.A.map((row, i) => (
+                <tr key={i}>
+                  <th>{STATE_NAMES[i]}</th>
+                  {row.map((v, j) => <td key={j}>{cell(v, (x) => setCell('A', i, j, x), `A ${STATE_NAMES[i]} to ${STATE_NAMES[j]}`)}</td>)}
+                  <td className={sumOf(parsed.A[i]).ok ? 'ok' : 'bad'}>{sumOf(parsed.A[i]).text}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
         </div>
-        <div>
+        <div className="param-b">
           <h4>Emission matrix B</h4>
-          <table className="tbl">
-            <thead><tr><th></th><th>P(−)</th><th>P(+)</th><th>Sum</th></tr></thead>
-            <tbody>{draft.B.map((row, i) => (
-              <tr key={i}>
-                <th>{STATE_NAMES[i]}</th>
-                {row.map((v, j) => <td key={j}>{cell(v, (x) => setCell('B', i, j, x), `B ${STATE_NAMES[i]} ${j ? 'positive' : 'negative'}`)}</td>)}
-                <td className={sumOf(parsed.B[i]).ok ? 'ok' : 'bad'}>{sumOf(parsed.B[i]).text}</td>
-              </tr>
-            ))}</tbody>
-          </table>
+          <div className="param-table-scroll">
+            <table className="tbl param-table">
+              <thead><tr><th></th><th>P(−)</th><th>P(+)</th><th>Sum</th></tr></thead>
+              <tbody>{draft.B.map((row, i) => (
+                <tr key={i}>
+                  <th>{STATE_NAMES[i]}</th>
+                  {row.map((v, j) => <td key={j}>{cell(v, (x) => setCell('B', i, j, x), `B ${STATE_NAMES[i]} ${j ? 'positive' : 'negative'}`)}</td>)}
+                  <td className={sumOf(parsed.B[i]).ok ? 'ok' : 'bad'}>{sumOf(parsed.B[i]).text}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
         </div>
       </div>
       {errors.length > 0 && (
